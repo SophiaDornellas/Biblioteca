@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Virtual</title>
+    <link rel="stylesheet" href="../css/Bibliotecas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <main>
+        <article>
+            <!-- <h1 class="titulo_main">BIBLIOTECA</h1> -->
+        </article>
+        <section id="formularios">
+     <header class="cabecalho-fixo">
+        <button id="botao_menu_hamburger" class="botao-icone">
+            <i class="fa-solid fa-bars" id="icone_menu "></i>
+        </button>
+
+        
+        
+ 
+
+    <section class="perfil-fixo">
+        <div class="container-foto-fixa">
+            <img src="" alt="" id="img_perfil_topo">
+        </div>
+        <p id="nome_usuario_topo" class="nome-usuario-destaque"></p>
+    </section>  
+    </header>
+
+   <div id="modal_menu" class="modal-menu oculto">
+        <div class="modal-conteudo">
+            <div class="modal-header">
+                <h3>Opções da Conta</h3>
+                <button id="fechar_menu" class="botao-fechar">X</button>
+            </div>
+
+            <ul class="lista-menu-modal">
+                <li>
+                    <button id="btn_mudar_foto" class="item-menu oculto">
+                        📷 Alterar Foto
+                        <input type="file" id="input_foto_modal" accept="image/*" hidden>
+                    </button>
+                </li>
+                
+                <li>
+                    <button id="btn_mudar_nome" class="item-menu">
+                        ✏️ Alterar Nome
+                    </button>
+                </li>
+
+                 <li>
+                    <button id="btn_mudar_senha_dentro-do-app" class="item-menu oculto">
+                        🔑 Alterar Senha
+                        
+                    </button>
+                </li>
+
+                <li class="separador"></li>
+
+                <li>
+                    <button id="btn_logout" class="item-menu vermelho">
+                        🚪 Sair (Logout)
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+
+    
+<div id="modal_editar_nome" class="modal-menu oculto">
+        <div class="modal-conteudo">
+            
+            <div class="modal-header">
+                <h3>Mudar Nome</h3>
+                <button id="fechar_modal_nome" class="botao-fechar">X</button>
+            </div>
+
+            <div class="container-input-nome">
+                <label for="input_novo_nome" class="label-modal">Novo nome:</label>
+                <input type="text" id="input_novo_nome" placeholder="Digite o seu nome..." class="input-modal">
+
+                <div id="toast_sucesso" class="toast-sucesso oculto">
+                     <span class="toast-icone">✓</span>
+                     <span id="toast_mensagem">Alterado com sucesso!</span>
+               </div>
+                
+                <button id="btn_salvar_nome" class="botao-confirmar">
+                    ALTERAR NOME
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modal_editar_senha_dentro-do-app" class="modal-menu oculto">
+        <div class="modal-conteudo">
+            
+            <div class="modal-header">
+                <h3>Mudar Senha</h3>
+                <button id="fechar_modal_senha" class="botao-fechar">X</button>
+            </div>
+
+            <div class="container-input-nome">
+                <label for="input_nova_senha" class="label-modal">Nova Senha:</label>
+                <input type="text" id="input_nova_senha" placeholder="Digite o sua nova senha..." class="input-modal">
+
+                <div id="toast_sucesso" class="toast-sucesso oculto">
+                     <span class="toast-icone">✓</span>
+                     <span id="toast_mensagem">Alterado com sucesso!</span>
+               </div>
+                
+                <button id="btn_salvar_senha" class="botao-confirmar">
+                    ALTERAR SENHA
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- MODAL DE ALTERAR FOTO -->
+<div id="modal_editar_foto" class="modal-menu oculto">
+    <div class="modal-conteudo">
+        
+        <div class="modal-header">
+            <h3>Alterar Foto</h3>
+            <!-- Botão X para fechar -->
+            <button id="fechar_modal_foto" class="botao-fechar">X</button>
+        </div>
+
+        <div class="container-input-foto">
+            <label class="label-modal">Escolha a sua nova foto:</label>
+            
+            <!-- Input de arquivo estilizado -->
+            <input type="file" id="input_arquivo_foto" accept="image/*" class="input-modal-arquivo">
+            
+            <!-- Área para mostrar a foto antes de salvar (Preview) -->
+            <div id="preview_foto_container" class="oculto" style="margin-top: 10px; text-align: center;">
+                <img id="preview_img" src="" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--cor-primaria);">
+            </div>
+
+            <!-- Feedback de sucesso -->
+            <div id="toast_sucesso_foto" class="toast-sucesso oculto">
+                 <span class="toast-icone">✓</span>
+                 <span>Foto atualizada!</span>
+            </div>
+
+            <!-- Botão de confirmação -->
+            <button id="btn_confirmar_foto" class="botao-confirmar">
+                SALVAR FOTO
+            </button>
+        </div>
+
+    </div>
+</div>
+
+    <div id="modal_editar_livro" class="modal-menu oculto">
+        <div class="modal-conteudo modal-form-livro">
+            
+            <div class="modal-header">
+                <h3>Editar Livro</h3>
+                <button id="fechar_modal_editar" class="botao-fechar">X</button>
+            </div>
+
+            <div class="container-inputs-scroll">
+                
+                <div class="container-input-nome">
+                    <label for="e_titulo" class="label-modal">Título:</label>
+                    <input type="text" id="e_titulo" class="input-modal" placeholder="Título do livro">
+                </div>
+
+                <div class="container-input-nome">
+                    <label for="e_autor" class="label-modal">Autor:</label>
+                    <input type="text" id="e_autor" class="input-modal" placeholder="Nome do autor">
+                </div>
+
+                <div class="container-input-nome">
+                    <label for="e_ano_de_publicacao" class="label-modal">Ano de Publicação:</label>
+                    <input type="number" id="e_ano_de_publicacao" class="input-modal" placeholder="Ex: 2024">
+                </div>
+
+                <div class="container-input-nome">
+                    <label for="e_editora" class="label-modal">Editora:</label>
+                    <input type="text" id="e_editora" class="input-modal" placeholder="Nome da editora">
+                </div>
+
+                <div class="container-input-nome">
+                    <label for="e_genero_literario" class="label-modal">Gênero Literário:</label>
+                    <input type="text" id="e_genero_literario" class="input-modal" placeholder="Ex: Romance, Ficção...">
+                </div>
+
+                <div class="container-input-nome">
+                    <label class="label-modal">Status de Leitura:</label>
+                    <div class="div_container_radio" style="margin-top: 10px;">
+                        <div class="div_filha_radio">
+                            <input type="radio" class="input_radio" name="e_leitura" id="e_lido" value="Lido">
+                            <label for="e_lido">Lido</label>
+                        </div>
+                        <div class="div_filha_radio">
+                            <input type="radio" class="input_radio" name="e_leitura" id="e_em_leitura" value="Em leitura">
+                            <label for="e_em_leitura">Em leitura</label>
+                        </div>
+                        <div class="div_filha_radio">
+                            <input type="radio" class="input_radio" name="e_leitura" id="e_nao_lido" value="Não lido">
+                            <label for="e_nao_lido">Não lido</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container-input-nome">
+                    <label for="e_analise" class="label-modal">Análise:</label>
+                    <textarea id="e_analise" class="input-modal input-textarea" rows="4" placeholder="Escreva a sua análise aqui..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-footer-botoes">
+                <button id="btn_cancelar_edicao" class="botao-secundario">CANCELAR</button>
+                <button id="btn_salvar_edicao" class="botao-confirmar botao-lado-direito">EDITAR</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- <div id="modal_editar_foto" class="modal-menu oculto">
+        <div class="modal-conteudo">
+            
+            <div class="modal-header">
+                <h3>Nova Foto</h3>
+                <button id="fechar_modal_foto" class="botao-fechar">X</button>
+            </div>
+
+            <div class="container-input-foto">
+                <label class="label-modal">Escolha uma imagem:</label>
+                
+                <input type="file" id="input_arquivo_foto" accept="image/*" class="input-modal-arquivo">
+                
+                <div id="preview_foto_container" class="oculto" style="margin-top: 10px; text-align: center;">
+                    <img id="preview_img" src="" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid #2c5e40;">
+                </div>
+
+                 <div id="toast_sucesso" class="toast-sucesso oculto">
+                     <span class="toast-icone">✓</span>
+                     <span id="toast_mensagem">Alterado com sucesso!</span>
+               </div>
+
+                <button id="btn_confirmar_foto" class="botao-confirmar">
+                    ENVIAR FOTO
+                </button>
+            </div>
+
+        </div>
+    </div> -->
+
+            
+
+            <div class="centralisar_botoes"><button id="botao_form_cadastro" class="botoes_titulos">CADASTRO</button></div>
+
+            <form action="" id="cadastro" class="oculto" autocomplete="on">
+                <div class="div_label"><label for="titulo">Título</label></div> <input type="text" name="titulo" id="titulo" required autocomplete="on" size="" placeholder="Título">
+                <div class="div_label"><label for="autor">Autor</label></div> <input type="text" name="autor" id="autor" required autocomplete="on" size="" placeholder="Autor">
+                <div class="div_label"><label for="ano_de_publicacao">Ano de Publicação</label></div> <input type="number" name="ano_de_publicacao" id="ano_de_publicacao" autocomplete="on" size="" placeholder="Ex: 2024">
+                <div class="div_label"><label for="editora">Editora</label></div> <input type="text" name="editora" id="editora" autocomplete="on" size="" placeholder="Editora">
+                <div class="div_label"><label for="genero_literario">Gênero Literário</label></div> <input type="text" name="genero_literario" id="genero_literario" autocomplete="on" size="" placeholder="Ex: Romance, Ficção...">
+                <div class="div_container_radio">
+                    <div class="div_filha_radio"><input type="radio" class="input_radio" name="leitura" id="lido" value="Lido" required> <label for="lido">Lido</label></div>
+                    <div class="div_filha_radio"><input type="radio" class="input_radio" name="leitura" id="em_leitura" value="Em leitura" required> <label for="em_leitura">Em leitura</label></div>
+                    <div class="div_filha_radio"><input type="radio" class="input_radio" name="leitura" id="nao_lido" value="Não lido" required> <label for="não_lido">Não lido</label></div>
+                </div>
+                <div class="div_label"><label for="analise">Análise</label></div> <input type="text" name="analise" id="analise" placeholder="Análise...">
+                <button id="botao_cadastrar" type="submit" class="botao">CADASTRAR</button>
+                <button class="botao_voltar botao" type="button">VOLTAR</button>
+            </form>
+
+            <div class="centralisar_botoes"><button id="botao_form_pesquisa" class="botoes_titulos">PESQUISA</button></div>
+
+            <form action="" id="pesquisa" class="oculto" autocomplete="on">
+                <div class="div_label"><label for="p_titulo">Título</label></div>
+                <input type="text" name="p_titulo" id="p_titulo" autocomplete="on" size=""  list="lista_titulos" placeholder="Título">
+                <datalist id="lista_titulos"></datalist>
+
+                <div class="div_label"><label for="p_autor">Autor</label></div>
+                <input type="text" name="p_autor" id="p_autor" autocomplete="on" size=""  list="lista_autores" placeholder="Autor">
+                <datalist id="lista_autores"></datalist>
+
+                <div class="div_label"><label for="p_ano_de_publicacao">Ano de Publicação</label></div> 
+                <input type="number" name="p_ano_de_publicacao" id="p_ano_de_publicacao" autocomplete="on" size="" list="lista_anos" placeholder="Ano de publicação">
+                <datalist id="lista_anos"></datalist>
+            
+
+                <div class="div_label"><label for="p_editora">Editora</label></div> 
+                <input type="text" name="p_editora" id="p_editora" autocomplete="on" size=""  list="lista_editoras" placeholder="Editora">
+                <datalist id="lista_editoras"></datalist>
+
+                <div class="div_label"><label for="p_genero_literario">Gênero Literário</label></div>
+                <input type="text" name="p_genero_literario" id="p_genero_literario" autocomplete="on" size="" list="lista_generos" placeholder="Gênero">
+                <datalist id="lista_generos"></datalist>
+
+                <div class="div_container_radio">
+                    <div class="div_filha_radio"><input type="radio" class="input_radio" name="p_leitura" id="p_lido" value="Lido"> <label for="lido">Lido</label></div>
+                    <div class="div_filha_radio"><input type="radio" class="input_radio" name="p_leitura" id="p_em_leitura" value="Em leitura"> <label for="em_leitura">Em leitura</label></div>
+                    <div class="div_filha_radio"><input type="radio" class="input_radio" name="p_leitura" id="p_nao_lido" value="Não lido"> <label for="não_lido">Não lido</label></div>
+
+                </div>
+                <div>
+                    <button id="botao_pesquisar" class="botao" type="button">PESQUISAR</button>
+                    <button class="botao_voltar botao" type="submit">VOLTAR</button>
+                </div>
+            </form>
+
+        </section>
+
+
+
+        <section id="biblioteca" >
+            <button class="botoes_titulos  botao_biblioteca" class="botao_voltar" >BIBLIOTECA <span id="num_livros"></span></button>
+
+            <section id="biblioteca_livros">
+
+             <!-- <div class="div_livro">
+
+                <div class=" area area_1">
+                    <p class="livro_titulo">O morro dos ventos uivantes</p>
+                    <p class="andamento_leitura">Lido ✅</p>
+                    <p class="seta_expandir" data-id="x"><i class="fa-solid fa-angles-down"></i></p>
+                </div>
+
+                <div class="area area_2" data-id="a-x">
+                    <span>Autor:</span>  <p>Emily Bronte</p>
+                    <span>Ano de Publicação:</span> <p>1820 </p>
+                    <span>Editora:</span> <p>xxxx</p>
+                    <span>Gênero Literário:</span> <p>romance</p>
+                </div>
+
+                
+
+                <div class=" area_3" data-id="a-x">
+                    <button class=" botao_analise botao" data-id="x">ANÁLISE</button>
+                    <button class=" botao_editar bot" data-id="x">editar</button>
+                    <button class="excluir bot botao_deletar" data-id="x">EXCLUIR</button>
+                </div>
+
+                <div class="area texto_analise oculto"  data-id="t-x">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatibus excepturi quisquam non ex corporis obcaecati! Officia culpa nobis reiciendis hic inventore praesentium dolorem doloribus eligendi? Rem voluptatibus enim aperiam porro!</div>
+            </div> -->
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script  type="module" src="../js/Biblioteca.js"></script>
+    <script type="module" src="../js/Biblioteca2.js"></script>
+    <!-- module = js moderno => pode usar import e export, arquivos fechados igual o java, e mais seguro -->
+    <script type="module" src="../js/Firebase-init.js"></script>
+</body>
+</html>

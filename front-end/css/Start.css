@@ -1,0 +1,45 @@
+*{
+    padding: 0;
+    margin: 0;
+     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Oxygen, Ubuntu, Cantarell,
+                 "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+
+body{
+    min-width: 100vw;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #B8E4D9, #49a09d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1{
+     color: white;
+    letter-spacing: 3px;
+    font-size: 60px;
+    transition: 0.25s ease;
+    caret-color: transparent;
+    user-select: none;
+}
+p{
+    color: rgb(79, 74, 74);
+    letter-spacing: 0px;
+    font-size: 20px;
+    transition: 0.25s ease;
+    caret-color: transparent;
+    user-select: none;
+}
+h1:hover{
+    transform: translateY(-5px);
+    text-shadow: 2px 2px 20px rgba(0,0,0,0.4);
+}

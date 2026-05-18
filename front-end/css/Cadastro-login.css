@@ -1,0 +1,191 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Oxygen, Ubuntu, Cantarell,
+                 "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #B8E4D9, #49a09d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== MAIN ===== */
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+
+#cadastro-login {
+    width: 420px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 20px 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* ===== TÍTULO ===== */
+
+#titulo-biblioteca {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#titulo-biblioteca h1 {
+    color: white;
+    letter-spacing: 2px;
+    font-size: 60px;
+    transition: 0.25s ease;
+    caret-color: transparent;
+    user-select: none;
+}
+#titulo-biblioteca h1:hover{
+    transform: translateY(-2px);
+    text-shadow: 2px 2px 20px rgba(0,0,0,0.4);
+}
+
+/* ===== BOTÕES PRINCIPAIS ===== */
+
+#button-cadastro-site,
+#button-login-site {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(255,255,255,0.85);
+    transition: 0.2s;
+    margin-bottom: 8px;
+    caret-color: transparent;
+    user-select: none;
+}
+
+#button-cadastro-site:hover,
+#button-login-site:hover {
+    transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  
+}
+
+/* ===== BOX CADASTRO / LOGIN ===== */
+
+.box-cadastro,
+.box-login {
+    background: transparent;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+/* ===== TÍTULOS INTERNOS ===== */
+
+.titulo-box-cadastro,
+.titulo-box-login {
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    caret-color: transparent;
+    user-select: none;
+}
+
+/* ===== INPUTS ===== */
+
+.box-input {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.label-input {
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: -5px; 
+    color: #444444;
+    caret-color: transparent;
+    user-select: none;
+}
+.label-c{
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px; 
+    color: #444444;
+    caret-color: transparent;
+    user-select: none;
+}
+input {
+    padding: 10px 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+input:focus {
+    border-color: #5f2c82;
+}
+
+/* ===== BOTÕES DENTRO DAS BOXES ===== */
+
+.botoes,
+.box-login > div:last-child {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    caret-color: transparent;
+    user-select: none;
+}
+
+.botoes span,
+.box-login span {
+    flex: 1;
+    text-align: center;
+    background: #509785;
+    color: white;
+    font-weight: 500;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    caret-color: transparent;
+    user-select: none;
+}
+
+.botoes span:hover,
+.box-login span:hover {
+     transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+#i-grande{
+    font-size: 80px;
+    margin-bottom: 5px;
+}
+
+.put-none{
+    display: none;
+}

@@ -1,0 +1,819 @@
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS (VARIÁVEIS)
+   ========================================= */
+:root {
+    --cor-fundo: #dbece2;       /* Verde clarinho para o fundo */
+    --cor-primaria: #2c5e40;    /* Verde escuro para botões/textos */
+    --cor-secundaria: #4e8d6e;  /* Verde médio para destaques */
+    --cor-branco: #ffffff;
+    --cor-texto: #333333;
+    --sombra-card: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    --borda-raio: 12px;         /* Arredondamento dos cantos */
+}
+
+/* Reset básico para limpar margens do navegador */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    padding-bottom: 80px; /* Espaço no fim para não colar na borda */
+}
+
+main {
+    width: 92%;         /* Ocupa quase a tela toda */
+    max-width: 500px;   /* Trava se alguém abrir no PC para não esticar demais */
+    margin: 0 auto;     /* Centraliza na tela */
+    padding-top: 20px;
+}
+
+/* =========================================
+   2. TÍTULOS E TEXTOS
+   ========================================= */
+.titulo_main {
+    text-align: center;
+    color: var(--cor-primaria);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   3. BOTÕES PRINCIPAIS (Cadastro, Pesquisa)
+   ========================================= */
+.centralisar_botoes {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.botoes_titulos {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    border: none;
+    border-radius: var(--borda-raio);
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #234631; /* Efeito 3D no botão */
+    transition: transform 0.1s;
+}
+
+.botoes_titulos:active {
+    transform: translateY(2px); /* Efeito de clique */
+    box-shadow: 0 2px 0 #234631;
+}
+
+/* Botão específico da biblioteca (separador) */
+.botao_biblioteca {
+    background-color: var(--cor-primaria);
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   4. FORMULÁRIOS
+   ========================================= */
+form {
+    background-color: var(--cor-branco);
+    padding: 20px;
+    border-radius: var(--borda-raio);
+    box-shadow: var(--sombra-card);
+    margin-bottom: 20px;
+    /* Animação suave ao aparecer */
+    animation: slideDown 0.3s ease-out;
+}
+
+.div_label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--cor-secundaria);
+}
+
+/* Área dos Radios (Lido/Não lido) */
+.div_container_radio {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    background: #f0f7f4;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.div_filha_radio {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.input_radio {
+    transform: scale(1.2); /* Aumenta a bolinha para facilitar o toque */
+}
+
+/* Botões de Ação dentro do Form (Cadastrar/Pesquisar) */
+.botao {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+#botao_cadastrar, #botao_pesquisar {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+.botao_voltar {
+    background-color: #e74d3c76; /* Vermelho suave */
+    color: rgba(150, 5, 5, 0.571);
+}
+
+/* Classe utilitária para esconder coisas */
+.oculto {
+    display: none;
+}
+
+/* =========================================
+   5. LISTA DE LIVROS (O CARD)
+   ========================================= */
+#biblioteca_livros {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.div_livro {
+    background-color: var(--cor-branco);
+    padding: 15px;
+    border-radius: var(--borda-raio);
+    box-shadow: var(--sombra-card);
+    border-left: 6px solid var(--cor-secundaria); /* Detalhe colorido à esquerda */
+    position: relative; /* Para posicionar ícones absolutos se precisar */
+}
+
+/* Cabeçalho do Card (Sempre visível) */
+.area_1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.livro_titulo {
+    user-select: none;
+    font-size: 1.0rem;
+    font-weight: 800;
+    color: #222;
+    width: 70%; /* Garante que o título não empurre o status */
+}
+
+.andamento_leitura {
+    font-size: 0.75rem;
+    background-color: #e8f5e9;
+    color: var(--cor-primaria);
+    padding: 4px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* Detalhes (Autor, etc) */
+.area_2 {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.area_2 p {
+    margin-bottom: 4px;
+}
+
+.area_2 span {
+    font-weight: bold;
+    color: var(--cor-primaria);
+    user-select: none;
+}
+
+/* Botões do Card (Análise/Excluir) */
+.area_3 {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+ .botao_analise {
+   background-color: #5fa47a51;
+    /* background-color: rgba(78, 141, 110, 0.9);  */
+    color: rgb(109, 108, 108);
+}
+
+.botao_deletar {
+    background-color: rgba(217, 83, 79, 0.15); /* Fundo clarinho */
+    color: #d9534f;                            /* Texto vermelho */
+    /* border: 1px solid rgba(217, 83, 79, 0.3) !important; */
+}  
+.botao_editar{
+    background-color: #f9e9aa87; /* Amarelo vivo (estilo a imagem anterior) */
+    color: rgb(109, 108, 108);
+    /* background-color: #fffde7;
+    color: #2980b9; */
+    /* border: 1px solid rgba(52, 152, 219, 0.3) !important; */
+}
+
+.bot{
+    margin-left: 6px;
+    width: auto;             /* Deixa o botão do tamanho do texto */
+    padding: 6px 20px;       /* Menor e mais baixo (estilo pílula) */
+    border-radius: 50px;     /* Bordas totalmente redondas */
+    font-size: 0.85rem;      /* Fonte um pouco menor para combinar */
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: none;        /* Remove a sombra pesada antiga */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.area_3 .bot:active {
+    transform: scale(0.95) translateY(0); /* "Afunda" quando clica */
+    box-shadow: 0 0 15px 2px rgba(0, 0, 0, 0.25);
+}
+/* Texto de análise */
+.texto_analise {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #fff8e1; /* Amarelinho tipo nota */
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Animação para formulários */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+.botao_biblioteca{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+#num_livros{
+    font-size: 15px;
+    font-weight: 300;
+    margin-bottom: -5px;
+}
+
+
+
+
+
+/* =========================================
+   NOVO HEADER (Barra Fixa no Topo)
+   ========================================= */
+
+.cabecalho-fixo {
+    /* Fixar no topo da tela */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px; /* Altura definida */
+    
+    /* Cores e Sombra */
+    background-color: var(--cor-primaria, #2c5e40); /* Verde escuro */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000; /* Garante que fica por cima de tudo */
+    
+    /* ALINHAMENTO MÁGICO (Um na ponta esquerda, outro na direita) */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 20px; /* Espaço nas laterais */
+}
+
+/* --- 1. O ÍCONE HAMBÚRGUER (Esquerda) --- */
+.botao-icone {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Espaço entre os tracinhos */
+}
+
+.tracinho {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: white;
+    border-radius: 4px;
+}
+
+/* --- 2. O PERFIL (Direita) --- */
+/* Removemos o estilo antigo de 'bloco' e deixamos flexível */
+.perfil-fixo {
+    display: flex;
+    align-items: center; /* Alinha texto e foto na vertical */
+    gap: 12px; /* Espaço entre o nome e a foto */
+    color: white; /* Texto branco para contrastar com o verde */
+}
+
+/* A Foto Redonda Pequena */
+.container-foto-fixa img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%; /* Faz o círculo perfeito */
+    object-fit: cover;
+    border: 2px solid white; /* Borda branca para destaque */
+}
+
+/* O Nome do Usuário */
+.nome-usuario-destaque {
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin: 0; /* Remove margens padrão */
+}
+
+/* --- AJUSTE IMPORTANTE --- */
+/* Como a barra é fixa, ela vai tapar o título "BIBLIOTECA". 
+   Precisamos empurrar o conteúdo principal para baixo. */
+main {
+    padding-top: 90px; /* 70px da barra + 20px de respiro */
+}
+
+
+
+
+
+
+
+/* =========================================
+   ATUALIZAÇÃO DA LISTA DO MENU
+   ========================================= */
+
+.lista-menu-modal {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;       /* NOVO: Ajuda a organizar a lista */
+    flex-direction: column;
+    gap: 8px;           /* NOVO: Dá um espacinho de 8px entre cada botão */
+}
+
+.item-menu {
+    width: 100%;
+    padding: 15px;      /* Aumentei um pouco para ficar mais "clicável" */
+    background-color: #f9f9f9; /* Um cinza bem clarinho no fundo para destacar o botão */
+    border: none;
+    text-align: left;
+    font-size: 1rem;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 10px; /* Bordas mais arredondadas */
+    transition: all 0.2s;
+}
+
+.item-menu:active {
+    background-color: #e0e0e0; /* Fica mais escuro ao clicar */
+    transform: scale(0.98);    /* Dá uma leve "encolhida" ao clicar (efeito tátil) */
+}
+
+/* O botão de sair continua com o estilo especial */
+.item-menu.vermelho {
+    background-color: #fff0f0; /* Fundo avermelhado bem leve */
+    color: #d9534f;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.separador {
+    height: 1px;
+    background-color: #eee;
+    margin: 5px 0;
+}
+
+ /* =========================================
+   MENU MODAL (A caixa que aparece "na cara")
+   ========================================= */
+
+/* 1. O Fundo Escuro (Overlay) */
+.modal-menu {
+    position: fixed; /* Fixo na tela, não rola */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Preto transparente */
+    z-index: 2000; /* MUITO IMPORTANTE: Maior que o header para ficar por cima */
+    
+    /* Centralizar a caixa branca no meio da tela */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Efeito de desfoque no fundo (opcional, fica chique) */
+    backdrop-filter: blur(2px);
+}
+
+/* 2. A Caixa Branca (O Menu em si) */
+.modal-conteudo {
+    background-color: white;
+    width: 85%; /* Ocupa quase a largura toda no celular */
+    max-width: 350px; /* Mas não fica gigante no PC */
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    
+    /* Animação de entrada (Zoom) */
+    animation: aparecerSuave 0.2s ease-out;
+}
+
+/* 3. Cabeçalho do Menu (Título + Botão Fechar) */
+.modal-header {
+    display: flex;
+    justify-content: space-between; /* Título na esq, X na direita */
+    align-items: center;
+    border-bottom: 1px solid #eee; /* Linha cinza separadora */
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: var(--cor-primaria);
+}
+
+/* Botão X de fechar */
+.botao-fechar {
+    background: #f1f1f1;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* 4. Lista de Opções */
+.lista-menu-modal {
+    list-style: none; /* Tira as bolinhas da lista */
+    padding: 0;
+    margin: 0;
+}
+
+.item-menu {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 1rem;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaço entre ícone e texto */
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.item-menu:active {
+    background-color: #f0f0f0; /* Cinza claro quando toca */
+}
+
+/* Botão Sair (Vermelho) */
+.item-menu.vermelho {
+    color: #d9534f;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.separador {
+    height: 1px;
+    background-color: #eee;
+    margin: 8px 0;
+}
+
+/* 5. Utilitário para Esconder */
+.oculto {
+    display: none !important;
+}
+
+/* 6. Animação */
+@keyframes aparecerSuave {
+    from {
+        opacity: 0;
+        transform: scale(0.9); /* Começa um pouquinho menor */
+    }
+    to {
+        opacity: 1;
+        transform: scale(1); /* Tamanho normal */
+    }
+}
+
+
+
+/* Estilização do Ícone Font Awesome (fa-bars) */
+#botao_menu_hamburger {
+    /* 1. Cor e Tamanho Visual */
+    color: white;          /* Deixa os tracinhos brancos */
+    font-size: 1.8rem;     /* Tamanho responsivo (aprox. 29px). Ajusta se achares pequeno/grande */
+
+    /* 2. Regra do Dedo (Touch Target) */
+    /* O padding cria uma área invisível em volta para facilitar o toque no telemóvel */
+    padding: 12px;         
+    cursor: pointer;       /* Mostra a mãozinha quando passa o mouse no PC */
+
+    /* 3. Alinhamento e Transição */
+    display: inline-flex;  /* Garante que ele se comporta bem no layout flex do header */
+    align-items: center;   /* Centraliza o ícone na vertical */
+    transition: transform 0.2s ease; /* Suavidade para o efeito de clique abaixo */
+}
+
+/* (Opcional) Efeito visual ao clicar */
+#botao_menu_hamburger:active {
+    transform: scale(0.9); /* Dá uma leve "encolhida" quando aperta, parece um botão real */
+}
+
+
+/* =========================================
+   ESTILO DO MODAL DE NOME
+   ========================================= */
+
+.container-input-nome {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espaço entre o input e o botão */
+    padding-top: 10px;
+}
+
+.label-modal {
+    font-weight: bold;
+    color: var(--cor-primaria);
+    font-size: 0.9rem;
+    margin-bottom: -10px; /* Puxa o input um pouco pra cima */
+}
+
+/* O Campo de Texto */
+.input-modal {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-modal:focus {
+    border-color: var(--cor-secundaria); /* Fica verde quando clica */
+}
+
+/* O Botão "ALTERAR NOME" */
+.botao-confirmar {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--cor-primaria); /* Verde escuro */
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 0 #1e422d; /* Sombra 3D no botão */
+}
+
+.botao-confirmar:active {
+    transform: translateY(2px); /* Efeito de afundar ao clicar */
+    box-shadow: 0 2px 0 #1e422d;
+}
+
+
+/* =========================================
+   ESTILO DO MODAL DE FOTO
+   ========================================= */
+
+.container-input-foto {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 10px;
+}
+
+/* Estilo para o input de arquivo */
+.input-modal-arquivo {
+    width: 100%;
+    padding: 10px;
+    background-color: #f0f7f4; /* Um fundinho verde claro */
+    border: 1px dashed var(--cor-secundaria); /* Borda tracejada para indicar "arquivo" */
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* O botão de enviar reaproveita a classe .botao-confirmar que já criamos antes! */
+
+
+/* =========================================
+   MENSAGEM DE SUCESSO (Ajuste de Centralização)
+   ========================================= */
+
+.toast-sucesso {
+    /* 1. Comportamento e Centralização */
+    position: relative;
+    display: flex;
+    align-items: center;     /* Centraliza o texto/ícone verticalmente DENTRO da caixa */
+    justify-content: center; /* Centraliza o conteúdo horizontalmente DENTRO da caixa */
+    gap: 10px;
+    width: 100%;
+    
+    /* 2. ESPAÇAMENTO EXTERNO (O Segredo!) */
+    /* Colocamos 10px em cima e 10px embaixo para ficar equilibrado */
+    margin: 10px 0; 
+    
+    padding: 10px 15px; /* Um pouco menos de padding para ficar mais compacto */
+    
+    /* 3. Visual */
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 6px;
+    
+    /* 4. Fonte */
+    font-size: 0.9rem;
+    font-weight: bold;
+    
+    /* 5. Animação */
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* O resto (ícone e animação) continua igual */
+.toast-icone {
+    background-color: #198754;
+    color: white;
+    width: 22px;        /* Levemente menor para alinhar melhor */
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.oculto {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); } }
+
+
+
+    .seta_expandir {
+    font-size: 1.2rem; /* Tamanho da seta */
+    color: rgba(0, 0, 0, 0.619);
+    cursor: pointer;
+    transition: transform 0.3s ease; /* Animação suave ao girar */
+    
+    /* Centralizar o ícone dentro do P */
+    margin-left: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    caret-color: transparent;
+}
+
+/* CLASSE QUE O JAVASCRIPT VAI ADICIONAR PARA GIRAR */
+/* Quando tiver essa classe, a seta aponta para cima */
+.seta_virada {
+    transform: rotate(-180deg);
+}
+
+
+
+
+
+/* =========================================
+   ESTILO DO MODAL DE EDITAR LIVRO
+   ========================================= */
+
+/* Ajusta a caixa para não ficar gigante nem pequena demais */
+.modal-form-livro {
+    max-width: 450px; 
+    max-height: 85vh; /* Ocupa no máximo 85% da altura da tela */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 15px; /* Um respiro no final */
+}
+
+/* Container mágico que cria a barra de rolagem apenas nos campos */
+.container-inputs-scroll {
+    overflow-y: auto; /* Adiciona scroll vertical se precisar */
+    padding-right: 10px; /* Evita que o scroll fique colado nos campos */
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espaço entre cada campo */
+}
+
+/* Personaliza a barra de rolagem para ficar mais elegante no PC */
+.container-inputs-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.container-inputs-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--cor-secundaria);
+    border-radius: 10px;
+}
+
+/* Estilo específico para a caixa de análise */
+.input-textarea {
+    resize: none; /* Impede o usuário de estragar o layout puxando a caixa */
+    font-family: inherit;
+    padding-top: 10px;
+}
+
+/* =========================================
+   BOTÕES DO MODAL (Alinhados à direita)
+   ========================================= */
+.modal-footer-botoes {
+    display: flex;
+    justify-content: center; /* Empurra os botões todos para o lado direito! */
+    align-items: center;
+    gap: 12px; /* Espaço entre os dois botões */
+    border-top: 1px solid #eee; /* Linha sutil separando os campos dos botões */
+    padding-top: 15px;
+}
+
+/* O botão Cancelar (Visual mais limpo) */
+.botao-secundario {
+    background-color: transparent;
+    color: #888;
+    border: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 10px 15px;
+    transition: color 0.2s;
+}
+
+.botao-secundario:active {
+    color: #555;
+    transform: scale(0.95);
+}
+
+/* Ajuste do botão Editar para não ocupar a linha toda */
+.botao-lado-direito {
+    width: auto; /* Tira o width 100% que a classe original tinha */
+    margin-top: 0; /* Tira a margem de cima para ficar alinhado com o cancelar */
+    padding: 12px 25px; /* Fica gordinho e bonito */
+}
+
+
+

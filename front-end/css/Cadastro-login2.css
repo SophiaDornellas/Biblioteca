@@ -1,0 +1,244 @@
+/* =========================================
+   1. RESET E TRAVAS DE INTERAÇÃO (SEM AZUL/SEM CURSOR)
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* Remove o contorno azul e a barrinha de digitar em botões/textos interativos */
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Impede que botões e textos de títulos fiquem selecionados ou com cursor de texto */
+button, span, i, h1, .titulo-box-login, .titulo-box-cadastro {
+    user-select: none;
+    -webkit-user-select: none;
+    caret-color: transparent; /* Remove a barrinha de digitação */
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #B8E4D9, #49a09d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   2. CONTAINER PRINCIPAL (PROPORÇÕES ORIGINAIS)
+   ========================================= */
+
+#cadastro-login {
+    width: 420px; /* Tamanho exato do seu primeiro código */
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 20px 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+#titulo-biblioteca h1 {
+    color: white;
+    font-size: 60px;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   3. TÍTULOS INTERNOS (ÍCONE EM CIMA, TEXTO EMBAIXO)
+   ========================================= */
+
+.titulo-box-cadastro,
+.titulo-box-login {
+    display: flex;
+    flex-direction: column; /* Faz o texto ficar embaixo do ícone */
+    align-items: center;    /* Centraliza ambos horizontalmente */
+    justify-content: center;
+    font-weight: 600;
+    font-size: 20px;
+    margin-bottom: 15px;
+    gap: 10px;              /* Espaço entre o ícone e a palavra */
+}
+
+#i-grande {
+    font-size: 80px; /* Tamanho original do ícone */
+}
+
+/* =========================================
+   4. EXTRAS (ESQUECI SENHA E GOOGLE)
+   ========================================= */
+
+.login-extras {
+    /* background-color: #49a09d; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    margin: -3px 0;
+    margin-bottom: 18px;
+}
+
+.esqueci-senha {
+    color: #444;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.esqueci-senha:hover {
+    text-decoration: underline;
+}
+
+.btn-google {
+    width: 80%;
+    padding: 4px;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.5);
+    background: rgba(227, 227, 227, 0.503);
+    color: #444;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+/* =========================================
+   5. INPUTS E BOTÕES (MANTIDOS)
+   ========================================= */
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    margin-bottom: 12px;
+    caret-color: auto; /* Aqui a barrinha de digitar DEVE aparecer */
+}
+
+#button-cadastro-site, #button-login-site {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.85);
+    font-weight: 600;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botoes, .box-login > div:last-child {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.botoes span, .box-login span {
+    flex: 1;
+    text-align: center;
+    background: #509785;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.put-none { display: none; }
+
+/* Responsividade básica para não quebrar em telas menores que 420px */
+@media (max-width: 440px) {
+    #cadastro-login { width: 95%; }
+    #titulo-biblioteca h1 { font-size: 45px; }
+}
+
+
+/* 1. Overlay: Ocupa a tela toda e centraliza o conteúdo */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo escuro como na foto */
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+    z-index: 1000;           /* Fica por cima de tudo */
+}
+
+/* 2. A Caixinha: Tamanho controlado e centralizado */
+.modal-content {
+    background-color: white;
+    width: 85%;              /* No mobile ocupa quase tudo */
+    max-width: 320px;        /* No PC não passa de 320px (tamanho ideal) */
+    padding: 25px;
+    border-radius: 20px;     /* Bordas arredondadas como na imagem */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: popIn 0.3s ease; /* Efeito de aparecer suave */
+}
+
+/* Texto interno */
+.texto-modal {
+    font-size: 14px;
+    color: #666;
+    margin: 15px 0;
+    line-height: 1.4;
+}
+
+/* Botões Estilizados */
+.botoes-modal {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.botoes-modal button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cancelar {
+    background-color: #509785;
+    color: white;
+    opacity: 0.8;
+}
+
+.btn-enviar {
+    background-color: #509785;
+    color: white;
+}
+
+.btn-enviar:hover, .btn-cancelar:hover {
+    filter: brightness(0.9);
+}
+
+/* Animação */
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Classe para esconder */
+.put-none { display: none !important; }
+.label_recuperar{
+    margin-bottom: 5px;
+}
+

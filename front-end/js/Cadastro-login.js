@@ -1,0 +1,186 @@
+import { createUserWithEmailAndPassword,
+         signInWithEmailAndPassword,
+         updateProfile,
+         sendPasswordResetEmail,
+         GoogleAuthProvider,
+         signInWithPopup
+ } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js"
+import { auth } from "./Firebase-init.js"
+
+
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({
+  prompt:   'login'  
+});
+
+const bot_aba_cadastro = document.querySelector("#button-cadastro-site")
+const bot_aba_login = document.querySelector("#button-login-site")
+const box_cadastro = document.querySelector(".box-cadastro")
+const box_login = document.querySelector(".box-login")
+const bot_voltar = document.querySelectorAll(".bot-voltar")
+const bot_cadastrar = document.querySelector("#cadastrar")
+const bot_logar = document.querySelector("#logar")
+const bot_logar_google = document.querySelector("#logar_google")
+
+let modal_esqueci_senha = document.querySelector("#modal_recuperar")
+
+let botEsqueciSenha = document.querySelector("#esqueci_senha")
+
+let botFecharModalSenha = document.querySelector("#fechar-modal-senha")
+
+let botEnviarEmailRecSenha = document.querySelector("#btn-enviar-firebase")
+
+let inputEmailRecuperarSenha = document.querySelector("#email-recuperacao")
+
+let sucesso = document.querySelector("#toast_sucesso")
+
+
+function cadastrarComGoogle(){
+  signInWithPopup(auth, provider)
+  .then((result)=>{
+     console.log("Usuário logado com o google com sucesso")
+     console.log("Usuário: " + result.user.displayName)
+
+     window.location.href =   "Biblioteca.html"
+  })
+  .catch((erro)=>{
+console.error("Erro no Google Login:", error.code);
+            if(error.code !== 'auth/cancelled-popup-request') {
+                alert("Erro ao entrar com Google: " + error.message);
+            }
+  })
+}
+  
+
+
+bot_logar_google.addEventListener("click", cadastrarComGoogle)
+bot_aba_cadastro.addEventListener("click", ()=>{
+  apear(box_cadastro)
+})
+bot_aba_login.addEventListener("click", ()=>{
+  apear(box_login)
+})
+botEsqueciSenha.addEventListener("click", ()=>{
+  apear(modal_esqueci_senha)
+})
+botFecharModalSenha.addEventListener("click", cancelar)
+botEnviarEmailRecSenha.addEventListener("click", recSenha)
+
+bot_cadastrar.addEventListener("click", ()=>{
+    const e_mail_c = document.querySelector("#e-mail-c").value
+    const senha_c = document.querySelector("#senha-c").value
+    const nome_user = document.querySelector("#nome-c").value
+    cadastrar(e_mail_c, senha_c, nome_user)
+})
+
+bot_logar.addEventListener("click", ()=>{
+    const e_mail_l = document.querySelector("#e-mail-l").value
+    const senha_l = document.querySelector("#senha-l").value 
+    logar(e_mail_l, senha_l)
+})
+
+
+function cadastrar(e_mail_c, senha_c, nome_user){
+
+    console.log(e_mail_c, senha_c, nome_user)
+
+  createUserWithEmailAndPassword(auth, e_mail_c, senha_c)
+  .then((userCredential)=>{
+      const user = userCredential.user
+      return updateProfile(user, {
+        displayName: nome_user 
+      })
+  })
+
+  .then(()=>{
+    console.log("cadastro feito e nome atualizado")
+      window.location.href = "Biblioteca.html"
+  })
+
+  .catch((erro)=>{
+     console.log("erro no cadastro", erro.code, erro.message)
+     if(erro.code == 'auth/email-already-in-use'){
+      alert("Essa conta já está cadastrada! Tente cadastrar com outra conta")
+     } else if( erro.code == 'auth/weak-password'){
+      alert("Senha muito fraca! A senha deve conter pelo menos 6 caracteres")
+     } else{
+      alert("Ocorreu um erro inesperado: " + erro.message)
+     }
+  })
+}
+
+
+
+function logar(e_mail_l, senha_l){
+   signInWithEmailAndPassword(auth, e_mail_l, senha_l)
+   .then(()=>{
+     window.location.href = "Biblioteca.html"
+   })
+   .catch(()=>{
+     console.log("erro no login")
+     alert("ERRO NO LOGIN! Verifique se a senha e a conta estão corretos ou entre com o Google")
+   })
+   
+}
+
+
+
+bot_voltar.forEach((element)=>{
+    element.addEventListener("click", voltar)
+})
+function voltar(){
+    bot_aba_cadastro.classList.remove("put-none")
+    bot_aba_login.classList.remove("put-none")
+    box_login.classList.add("put-none")
+    box_cadastro.classList.add("put-none")
+}
+
+function cancelar(){
+  modal_esqueci_senha.classList.add("put-none")
+}
+
+function apear(box){
+    bot_aba_cadastro.classList.add("put-none")
+    bot_aba_login.classList.add("put-none")
+    box.classList.remove("put-none")
+}
+
+function recSenha(){
+   let email = inputEmailRecuperarSenha.value
+   if(email === ""){
+    alert("Email inválido")
+   }
+   console.log(email)
+   sendPasswordResetEmail(auth, email)
+   .then(()=>{
+       aparecerSucesso()
+       cancelar()
+       console.log("email enviado")
+   })
+   .catch((error)=>{
+      // 1. Mostra o objeto de erro inteiro no console para você investigar as propriedades
+    console.error("Erro completo retornado pelo Firebase:", error);
+
+    // 2. Extrai o código do erro (ex: auth/invalid-email)
+    const errorCode = error.code;
+    console.log("Código do erro identificado:", errorCode);
+
+    // 3. Tratamento amigável para o usuário
+    if (errorCode === "auth/invalid-email") {
+        alert("O formato do e-mail digitado não é válido.");
+    } else if (errorCode === "auth/user-not-found") {
+        alert("Este e-mail não está cadastrado no nosso sistema.");
+    } else if (errorCode === "auth/missing-email") {
+        alert("Parece que o campo de e-mail ficou vazio antes de enviar.");
+    } else if (errorCode === "auth/too-many-requests") {
+        alert("Muitas tentativas em pouco tempo. Tente novamente mais tarde.");
+    } else {
+        // Se for um erro que não mapeamos, mostra a mensagem padrão do Firebase
+        alert("Ocorreu um erro inesperado: " + error.message);
+    }
+   })
+}
+
+function aparecerSucesso(){
+  sucesso.classList.remove("put-none")
+}

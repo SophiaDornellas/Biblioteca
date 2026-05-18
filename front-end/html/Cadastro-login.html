@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca-virtual-Cadastro</title>
+    <link rel="stylesheet" href="../css/Cadastro-login2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+   
+        <main>
+
+            <div id="titulo-biblioteca">
+                <h1> BIBLIOTECA</h1>
+            </div>
+
+
+
+
+            <div id="cadastro-login">
+
+                <button id="button-cadastro-site">CADASTRO</button>
+                <!-- faça seu cadastro, nome, email, senha,  -->
+
+
+                <div class="box-cadastro put-none"  >
+                    <div class="titulo-box-cadastro"> <i class="fa-solid fa-circle-user" id="i-grande"></i> CADASTRO</div>
+
+                    <div class="box-input">
+
+                        <div class="label-input">
+                            <div class="label-c"> <i class="fa-regular fa-user"></i> Nome do usuário</div>
+                            <input type="text" name="nome-c" id="nome-c" placeholder="Usuário">
+                        </div>
+
+                        <div class="label-input">
+                            <div class="label-c"> <i class="fa-regular fa-envelope" ></i> E-mail</div>
+                            <input type="email" name="e-mail-c" id="e-mail-c" placeholder="E-mail">
+                        </div>
+
+
+                        <div class="label-input">
+                            <div class="label-c"> <i class="fa-solid fa-lock"></i> Crie sua senha</div>
+                            <input type="password" name="senha-c" id="senha-c" placeholder="Senha">
+                        </div>
+
+                 </div>
+            
+                    <div class="botoes">
+                        <span class="bot-voltar">VOLTAR</span>
+                        <span id="cadastrar">ENTRAR</span>  
+                    </div>
+
+                </div>
+            
+                <button id="button-login-site"> LOGIN</button>
+                <!-- faça seu login, email, senha -->
+                <div class="box-login put-none" >
+                    
+                    <div class="titulo-box-login"> <i class="fa-solid fa-circle-user" id="i-grande"></i> LOGIN</div>
+                    <div class="box-input">
+                        <div class="label">E-mail</div>
+                        <input type="email" name="e-mail-l" id="e-mail-l" placeholder="E-mail">
+
+                        <div class="label">Senha</div>
+                        <input type="password" name="senha-l" id="senha-l" placeholder="Senha">
+                        
+                        <div class="login-extras">
+                         <a href="#" class="esqueci-senha" id="esqueci_senha">Esqueci minha senha</a>
+                           <button type="button" class="btn-google" id="logar_google">
+                               <i class="fa-brands fa-google"></i> Logar com o Google
+                            </button>
+                         </div>
+                    </div>
+
+                    <div>
+                        <span class="bot-voltar">VOLTAR</span>
+                        <span id="logar">LOGIN</span>
+                    </div>
+
+                       
+
+                </div>
+            </div>
+        </div>
+
+         <div id="modal_recuperar" class="modal-overlay put-none ">
+    
+    <div class="modal-content">
+        <div class="titulo-box-login"> 
+            <i class="fa-solid fa-key" id="i-grande"></i> 
+            <br>RECUPERAR
+        </div>
+        
+        <div class="box-input">
+            <p class="texto-modal">
+                Insira o seu e-mail para receber o link de redefinição.
+            </p>
+            
+            <div class="label label_recuperar">E-mail de Recuperação</div>
+            <input type="email" id="email-recuperacao" placeholder="Ex: seuemail@gmail.com">
+        </div>
+
+        <div id="toast_sucesso" class="toast-sucesso put-none">
+                     <span class="toast-icone">✓</span>
+                     <span id="toast_mensagem">Email para alterar senha foi enviado!</span>
+        </div>
+
+        <div class="botoes-modal">
+            <button class="btn-cancelar" id="fechar-modal-senha">CANCELAR</button>
+            <button class="btn-enviar" id="btn-enviar-firebase">ENVIAR</button>
+        </div>
+    </div>
+</div>
+
+        </main>
+    <script type="module" src="../js/Cadastro-login.js"></script>
+    <script type="module" src="../js/Firebase-init.js"></script>
+    <!-- <script type="module" src="../js/Biblioteca2.js"></script> -->
+</body>
+</html>

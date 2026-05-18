@@ -1,0 +1,147 @@
+ <div id="modal_menu" class="modal-menu oculto">
+        <div class="modal-conteudo">
+            <div class="modal-header">
+                <h3>Opções</h3>
+                <button id="fechar_menu" class="botao-fechar">X</button>
+            </div>
+
+            <ul class="lista-menu-modal">
+                <li>
+                    <button id="btn_editar_perfil" class="item-menu">
+                        ✏️ Editar Foto / Perfil
+                        <input type="file" id="input_foto_modal" accept="image/*" hidden>
+                    </button>
+                </li>
+                <li class="separador"></li>
+                <li>
+                    <button id="btn_logout" class="item-menu vermelho">
+                        🚪 Sair (Logout)
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+
+
+
+    /* =========================================
+   MENU MODAL (A caixa que aparece "na cara")
+   ========================================= */
+
+/* 1. O Fundo Escuro (Overlay) */
+.modal-menu {
+    position: fixed; /* Fixo na tela, não rola */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Preto transparente */
+    z-index: 2000; /* MUITO IMPORTANTE: Maior que o header para ficar por cima */
+    
+    /* Centralizar a caixa branca no meio da tela */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Efeito de desfoque no fundo (opcional, fica chique) */
+    backdrop-filter: blur(2px);
+}
+
+/* 2. A Caixa Branca (O Menu em si) */
+.modal-conteudo {
+    background-color: white;
+    width: 85%; /* Ocupa quase a largura toda no celular */
+    max-width: 350px; /* Mas não fica gigante no PC */
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    
+    /* Animação de entrada (Zoom) */
+    animation: aparecerSuave 0.2s ease-out;
+}
+
+/* 3. Cabeçalho do Menu (Título + Botão Fechar) */
+.modal-header {
+    display: flex;
+    justify-content: space-between; /* Título na esq, X na direita */
+    align-items: center;
+    border-bottom: 1px solid #eee; /* Linha cinza separadora */
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: var(--cor-primaria);
+}
+
+/* Botão X de fechar */
+.botao-fechar {
+    background: #f1f1f1;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* 4. Lista de Opções */
+.lista-menu-modal {
+    list-style: none; /* Tira as bolinhas da lista */
+    padding: 0;
+    margin: 0;
+}
+
+.item-menu {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 1rem;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaço entre ícone e texto */
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.item-menu:active {
+    background-color: #f0f0f0; /* Cinza claro quando toca */
+}
+
+/* Botão Sair (Vermelho) */
+.item-menu.vermelho {
+    color: #d9534f;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.separador {
+    height: 1px;
+    background-color: #eee;
+    margin: 8px 0;
+}
+
+/* 5. Utilitário para Esconder */
+.oculto {
+    display: none !important;
+}
+
+/* 6. Animação */
+@keyframes aparecerSuave {
+    from {
+        opacity: 0;
+        transform: scale(0.9); /* Começa um pouquinho menor */
+    }
+    to {
+        opacity: 1;
+        transform: scale(1); /* Tamanho normal */
+    }
+}
