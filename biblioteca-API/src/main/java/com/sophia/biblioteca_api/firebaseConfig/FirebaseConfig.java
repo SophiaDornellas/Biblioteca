@@ -6,6 +6,8 @@ import com.google.firebase.FirebaseOptions;
 import org.springframework.context.annotation.Configuration;
 
 import javax.annotation.PostConstruct;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.InputStream;
 
 @Configuration
@@ -14,12 +16,19 @@ public class FirebaseConfig {
 	@PostConstruct
 	public void initFirebase() {
 	    try {
-	        InputStream serviceAccount =
-	            getClass().getClassLoader()
-	                .getResourceAsStream("biblioteca-8878d-firebase-adminsdk-fbsvc-0aafff419a.json");
+	        String fileName = "biblioteca-8878d-firebase-adminsdk-fbsvc-0aafff419a.json";
+	        InputStream serviceAccount;
+
+	        File renderSecret = new File("/etc/secrets/" + fileName);
+
+	        if (renderSecret.exists()) {
+	            serviceAccount = new FileInputStream(renderSecret);
+	        } else {
+	            serviceAccount = getClass().getClassLoader().getResourceAsStream(fileName);
+	        }
 
 	        if (serviceAccount == null) {
-	            throw new RuntimeException("Arquivo do Firebase NÃO encontrado em resources");
+	            throw new RuntimeException("Arquivo do Firebase NÃO encontrado");
 	        }
 
 	        FirebaseOptions options = FirebaseOptions.builder()
@@ -36,6 +45,5 @@ public class FirebaseConfig {
 	        throw new RuntimeException("Erro ao inicializar Firebase");
 	    }
 	}
-
 }
 
