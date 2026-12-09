@@ -37,6 +37,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 public class LivroController {
 	@Autowired
 	private JdbcTemplate jdbcTemplate;
+	@Autowired
 	private LivroRepository livrorepository;
 	
 	@GetMapping
