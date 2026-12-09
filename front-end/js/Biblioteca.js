@@ -196,7 +196,12 @@ async function get(a, func){
     //         console.log(a)
     //     }
     try{
-          let response = await fetch("https://biblioteca-4lyr.onrender.com/livro" + "?" + a, {
+
+        let url = a 
+            ? "https://biblioteca-4lyr.onrender.com/livro?" + a 
+            : "https://biblioteca-4lyr.onrender.com/livro";
+
+          let response = await fetch( url , {
             headers: {
                 'Authorization': `Bearer ${window.token}`
             }
