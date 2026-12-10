@@ -40,10 +40,20 @@
                         </div>
 
 
-                        <div class="label-input">
+                        <!-- <div class="label-input">
                             <div class="label-c"> <i class="fa-solid fa-lock"></i> Crie sua senha</div>
                             <input type="password" name="senha-c" id="senha-c" placeholder="Senha">
-                        </div>
+                        </div> -->
+
+                        <div class="campo-senha">
+    <input type="password" name="senha-c" id="senha-c" placeholder="Senha">
+    <button type="button" class="toggle-senha" data-target="senha-c" aria-label="Mostrar senha">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+    </button>
+</div>
 
                  </div>
             
@@ -63,8 +73,20 @@
                         <div class="label">E-mail</div>
                         <input type="email" name="e-mail-l" id="e-mail-l" placeholder="E-mail">
 
+
                         <div class="label">Senha</div>
-                        <input type="password" name="senha-l" id="senha-l" placeholder="Senha">
+    <div class="campo-senha">
+        <input type="password" name="senha-l" id="senha-l" placeholder="Senha">
+        <button type="button" class="toggle-senha" data-target="senha-l" aria-label="Mostrar senha">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        </button>
+    </div>
+
+                        <!-- <div class="label">Senha</div>
+                        <input type="password" name="senha-l" id="senha-l" placeholder="Senha"> -->
                         
                         <div class="login-extras">
                          <a href="#" class="esqueci-senha" id="esqueci_senha">Esqueci minha senha</a>
