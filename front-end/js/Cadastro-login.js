@@ -3,7 +3,9 @@ import { createUserWithEmailAndPassword,
          updateProfile,
          sendPasswordResetEmail,
          GoogleAuthProvider,
-         signInWithPopup
+         signInWithPopup, 
+  signInWithRedirect,
+  getRedirectResult
  } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js"
 import { auth } from "./Firebase-init.js"
 
@@ -35,22 +37,39 @@ let inputEmailRecuperarSenha = document.querySelector("#email-recuperacao")
 let sucesso = document.querySelector("#toast_sucesso")
 
 
-function cadastrarComGoogle(){
-  signInWithPopup(auth, provider)
-  .then((result)=>{
-     console.log("Usuário logado com o google com sucesso")
-     console.log("Usuário: " + result.user.displayName)
+// function cadastrarComGoogle(){
+//   signInWithPopup(auth, provider)
+//   .then((result)=>{
+//      console.log("Usuário logado com o google com sucesso")
+//      console.log("Usuário: " + result.user.displayName)
 
-     window.location.href =   "Biblioteca.html"
-  })
-  .catch((erro)=>{
-console.error("Erro no Google Login:", error.code);
-            if(error.code !== 'auth/cancelled-popup-request') {
-                alert("Erro ao entrar com Google: " + error.message);
-            }
-  })
-}
+//      window.location.href =   "Biblioteca.html"
+//   })
+//   .catch((erro)=>{
+// console.error("Erro no Google Login:", error.code);
+//             if(error.code !== 'auth/cancelled-popup-request') {
+//                 alert("Erro ao entrar com Google: " + error.message);
+//             }
+//   })
+// }
   
+
+// Ao carregar a página, captura o retorno do login com Google:
+getRedirectResult(auth)
+  .then((result) => {
+    if (result?.user) {
+      window.location.href = "Biblioteca.html";
+    }
+  })
+  .catch((error) => {
+    console.error(error);
+  });
+
+// No clique do botão "Logar com o Google":
+function cadastrarComGoogle() {
+  //const provider = new GoogleAuthProvider();
+  signInWithRedirect(auth, provider);
+}
 
 
 bot_logar_google.addEventListener("click", cadastrarComGoogle)
@@ -149,6 +168,7 @@ function recSenha(){
    let email = inputEmailRecuperarSenha.value
    if(email === ""){
     alert("Email inválido")
+    return
    }
    console.log(email)
    sendPasswordResetEmail(auth, email)
