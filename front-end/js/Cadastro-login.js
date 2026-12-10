@@ -4,11 +4,16 @@ import { createUserWithEmailAndPassword,
          sendPasswordResetEmail,
          GoogleAuthProvider,
          signInWithPopup, 
-  signInWithRedirect,
-  getRedirectResult
+         onAuthStateChanged
  } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js"
 import { auth } from "./Firebase-init.js"
 
+// Se o usuário já estiver autenticado, redireciona direto para Biblioteca.html
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    window.location.href = "Biblioteca.html";
+  }
+});
 
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({
@@ -37,39 +42,39 @@ let inputEmailRecuperarSenha = document.querySelector("#email-recuperacao")
 let sucesso = document.querySelector("#toast_sucesso")
 
 
-// function cadastrarComGoogle(){
-//   signInWithPopup(auth, provider)
-//   .then((result)=>{
-//      console.log("Usuário logado com o google com sucesso")
-//      console.log("Usuário: " + result.user.displayName)
+function cadastrarComGoogle(){
+  signInWithPopup(auth, provider)
+  .then((result)=>{
+     console.log("Usuário logado com o google com sucesso")
+     console.log("Usuário: " + result.user.displayName)
 
-//      window.location.href =   "Biblioteca.html"
-//   })
-//   .catch((erro)=>{
-// console.error("Erro no Google Login:", error.code);
-//             if(error.code !== 'auth/cancelled-popup-request') {
-//                 alert("Erro ao entrar com Google: " + error.message);
-//             }
-//   })
-// }
+     window.location.href =   "Biblioteca.html"
+  })
+  .catch((erro)=>{
+console.error("Erro no Google Login:", erro.code);
+            if(erro.code !== 'auth/cancelled-popup-request') {
+                alert("Erro ao entrar com Google: " + erro.message);
+            }
+  })
+}
   
 
 // Ao carregar a página, captura o retorno do login com Google:
-getRedirectResult(auth)
-  .then((result) => {
-    if (result?.user) {
-      window.location.href = "Biblioteca.html";
-    }
-  })
-  .catch((error) => {
-    console.error(error);
-  });
+// getRedirectResult(auth)
+//   .then((result) => {
+//     if (result?.user) {
+//       window.location.href = "Biblioteca.html";
+//     }
+//   })
+//   .catch((error) => {
+//     console.error(error);
+//   });
 
-// No clique do botão "Logar com o Google":
-function cadastrarComGoogle() {
-  //const provider = new GoogleAuthProvider();
-  signInWithRedirect(auth, provider);
-}
+// // No clique do botão "Logar com o Google":
+// function cadastrarComGoogle() {
+//   //const provider = new GoogleAuthProvider();
+//   signInWithRedirect(auth, provider);
+// }
 
 
 bot_logar_google.addEventListener("click", cadastrarComGoogle)
