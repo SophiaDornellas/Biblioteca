@@ -168,7 +168,7 @@ let pesquisa_vasia = (dados)=>{
 
  async function getNumberOfBook() {
     try{
-         let response = await fetch("http://localhost:8080/livro/numeroLivros", {
+         let response = await fetch("https://biblioteca-4lyr.onrender.com/livro/numeroLivros", {
             headers: {
                 'Authorization': `Bearer ${window.token}`
             }
@@ -196,7 +196,12 @@ async function get(a, func){
     //         console.log(a)
     //     }
     try{
-          let response = await fetch("http://localhost:8080/livro" + "?" + a, {
+
+        let url = a 
+            ? "https://biblioteca-4lyr.onrender.com/livro?" + a 
+            : "https://biblioteca-4lyr.onrender.com/livro";
+
+          let response = await fetch( url , {
             headers: {
                 'Authorization': `Bearer ${window.token}`
             }
@@ -216,7 +221,7 @@ async function get(a, func){
 
 async function deletar(b){
     try{
-        await fetch("http://localhost:8080/livro/" + b, {
+        await fetch("https://biblioteca-4lyr.onrender.com/livro/" + b, {
             method: "DELETE",
             headers: {
                'Authorization': `Bearer ${window.token}`
@@ -232,7 +237,7 @@ async function deletar(b){
 
 async function post(titulo, autor, ano, editora, genero, leitura, analise){
     try{
-        await fetch("http://localhost:8080/livro", {
+        await fetch("https://biblioteca-4lyr.onrender.com/livro", {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',
@@ -256,7 +261,7 @@ async function post(titulo, autor, ano, editora, genero, leitura, analise){
 
 async function  put(titulo, autor, ano, editora, genero, leitura, analise, id) {
     try{
-         await fetch("http://localhost:8080/livro/" + id, {
+         await fetch("https://biblioteca-4lyr.onrender.com/livro/" + id, {
             method: "PUT",
             headers: {
                 'Content-Type': 'application/json',
