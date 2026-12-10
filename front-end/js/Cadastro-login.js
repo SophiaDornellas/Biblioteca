@@ -52,7 +52,7 @@ function cadastrarComGoogle(){
   })
   .catch((erro)=>{
 console.error("Erro no Google Login:", erro.code);
-            if(erro.code !== 'auth/cancelled-popup-request') {
+            if (erro.code !== 'auth/cancelled-popup-request' && erro.code !== 'auth/popup-closed-by-user') {
                 alert("Erro ao entrar com Google: " + erro.message);
             }
   })
